@@ -14,7 +14,7 @@ def get(url):
 def latest():
     for page in range(1, 6):
         for rel in json.loads(get(f"https://api.github.com/repos/{REPO}/releases?per_page=100&page={page}")):
-            if rel["draft"] or rel["prerelease"]:
+            if rel["draft"] :
                 continue
             for a in rel["assets"]:
                 if a["name"].endswith(SUFFIX):
